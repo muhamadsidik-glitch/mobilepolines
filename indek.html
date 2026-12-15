@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>E-Mobile Banking - Bank Semarang</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f4f7;max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:80px}
+.hidden{display:none!important}
+/* LOGIN */
+.login-wrap{min-height:100vh;background:linear-gradient(180deg,#0b3d91,#0a6cff);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;color:white}
+.login-wrap h1{font-size:28px;margin-bottom:5px}
+.login-wrap p{opacity:.8;font-size:13px;margin-bottom:25px;text-align:center}
+.login-card{background:white;width:100%;border-radius:20px;padding:22px;color:#333}
+.login-card input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.login-card button{width:100%;padding:14px;background:#0b3d91;color:white;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}
+.pin-dots{display:flex;gap:10px;justify-content:center;margin:15px 0}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid #0b3d91}
+.dot.fill{background:#0b3d91}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.keypad button{padding:16px;font-size:20px;border-radius:12px;border:1px solid #eee;background:#f8f9fa;cursor:pointer}
+.keypad button:active{background:#0b3d91;color:white}
+/* HEADER APP */
+.header{background:linear-gradient(180deg,#0b3d91,#0a6cff);color:white;padding:20px 18px 70px;border-radius:0 0 25px 25px}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:42px;height:42px;background:white;color:#0b3d91;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+.balance-card{background:white;margin:-50px 18px 15px;padding:18px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+.balance-card small{color:#666}
+.balance-card h1{font-size:28px;margin:5px 0}
+.eye{cursor:pointer;font-size:14px;color:#0b3d91}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chip{background:#eef2ff;padding:6px 10px;border-radius:20px;font-size:12px}
+/* MENU */
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px;margin-bottom:15px}
+.menu-item{background:white;border-radius:14px;padding:14px 5px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.menu-item span{font-size:24px;display:block}
+.menu-item small{font-size:11px;color:#333}
+.promo{background:linear-gradient(90deg,#ff9800,#ff5722);color:white;margin:0 18px 15px;padding:15px;border-radius:14px}
+.promo b{font-size:16px}
+.promo p{font-size:12px;opacity:.9}
+/* LIST */
+.box{background:white;margin:0 18px 15px;padding:15px;border-radius:14px}
+.box h3{margin-bottom:10px;font-size:15px}
+.trx{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.trx:last-child{border:none}
+.trx-left{display:flex;gap:10px;align-items:center}
+.icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.in{background:#e0ffe6}.out{background:#ffe0e0}.topup{background:#e0f0ff}
+.plus{color:#28a745;font-weight:bold}.minus{color:#dc3545;font-weight:bold}
+/* BOTTOM NAV */
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee;z-index:99}
+.bottom button{background:none;border:none;font-size:12px;cursor:pointer;color:#888}
+.bottom button.active{color:#0b3d91;font-weight:bold}
+.bottom button span{display:block;font-size:22px}
+/* PAGE */
+.page{padding-top:0}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.btn{width:100%;padding:14px;background:#0b3d91;color:white;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
+.btn-green{background:#28a745}.btn-grey{background:#eee;color:#333}
+.card-nasabah{background:#0b3d91;color:white;padding:18px;border-radius:16px;margin:18px}
+.qr-box{background:white;padding:20px;border-radius:16px;margin:18px;text-align:center}
+.qr{width:180px;height:180px;background:#f0f0f0;margin:15px auto;border:2px dashed #0b3d91;display:flex;align-items:center;justify-content:center;font-size:50px;border-radius:12px}
+.success{text-align:center;padding:30px 18px}
+.success h1{font-size:50px}
+.notif-item{background:white;margin:0 18px 10px;padding:14px;border-radius:12px;display:flex;gap:10px}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginPage">
+  <div class="login-wrap">
+    <h1>🏦 E-Banking</h1>
+    <p>Bank Semarang<br>Mobile Banking Aman & Cepat</p>
+    <div class="login-card">
+      <b>Selamat Datang, Sidik</b>
+      <p style="font-size:12px;color:#666;margin-top:4px">Masukkan PIN untuk masuk</p>
+      <div class="pin-dots" id="pinDots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#666">PIN Percobaan: <b>123456</b></p>
+      <div class="keypad">
+        <button onclick="tapPin('1')">1</button><button onclick="tapPin('2')">2</button><button onclick="tapPin('3')">3</button>
+        <button onclick="tapPin('4')">4</button><button onclick="tapPin('5')">5</button><button onclick="tapPin('6')">6</button>
+        <button onclick="tapPin('7')">7</button><button onclick="tapPin('8')">8</button><button onclick="tapPin('9')">9</button>
+        <button onclick="hapusPin()">⌫</button><button onclick="tapPin('0')">0</button><button onclick="cekPin()">➡️</button>
+      </div>
+      <p id="pinMsg" style="text-align:center;color:red;font-size:13px;margin-top:10px"></p>
+      <p style="text-align:center;font-size:12px;margin-top:10px">Lupa PIN? <a href="#" onclick="alert('Hubungi CS 1500-123')">Klik Disini</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+
+  <!-- HOME -->
+  <div id="page-home" class="page">
+    <div class="header">
+      <div class="header-top">
+        <div style="display:flex;gap:10px;align-items:center"><div class="avatar">S</div><div><b>Halo, Sidik 👋</b><br><small style="opacity:.8">Selamat Pagi • Semarang</small></div></div>
+        <div style="font-size:22px" onclick="showPage('notif')">🔔<span style="font-size:12px;background:red;border-radius:50%;padding:2px 6px">2</span></div>
+      </div>
+    </div>
+    <div class="balance-card">
+      <small>Saldo Rekening • 1234-5678-9012</small>
+      <h1><span id="saldoText">Rp 12.500.000</span> <span class="eye" onclick="toggleSaldo()">👁️</span></h1>
+      <div class="chips"><span class="chip">💳 Debit</span><span class="chip">⭐ Poin: 1.250</span><span class="chip">📈 +2,5% Bulan Ini</span></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item" onclick="showPage('transfer')"><span>💸</span><small>Transfer</small></div>
+      <div class="menu-item" onclick="showPage('topup')"><span>📱</span><small>Top Up</small></div>
+      <div class="menu-item" onclick="showPage('qris')"><span>📷</span><small>QRIS</small></div>
+      <div class="menu-item" onclick="showPage('bayar')"><span>🧾</span><small>Bayar</small></div>
+      <div class="menu-item" onclick="showPage('sknbi')"><span>🏦</span><small>SKNBI</small></div>
+      <div class="menu-item" onclick="showPage('rtgs')"><span>⚡</span><small>RTGS</small></div>
+      <div class="menu-item" onclick="showPage('riwayat')"><span>📄</span><small>Riwayat</small></div>
+      <div class="menu-item" onclick="showPage('profil')"><span>👤</span><small>Profil</small></div>
+    </div>
+
+    <div class="promo"><b>🔥 Promo: Transfer Gratis!</b><p>Transfer ke sesama Bank Semarang gratis biaya admin sampai 31 Mei 2026.</p></div>
+
+    <div class="box"><h3>Transaksi Terakhir</h3><div id="listHome"></div><button class="btn btn-grey" onclick="showPage('riwayat')">Lihat Semua Riwayat</button></div>
+  </div>
+
+  <!-- TRANSFER -->
+  <div id="page-transfer" class="page hidden">
+    <div style="padding:18px"><h2>💸 Transfer</h2><p style="color:#666;font-size:13px">Transfer antar bank & sesama</p><br>
+      <div class="box" style="margin:0">
+        <label>Bank Tujuan</label><select id="trBank"><option>Bank Semarang - Sesama (Gratis)</option><option>BCA</option><option>Mandiri</option><option>BRI</option><option>BNI</option></select>
+        <label>No Rekening Tujuan</label><input id="trRek" placeholder="Ex: 1234567890">
+        <label>Nama Penerima</label><input id="trNama" placeholder="Nama Penerima">
+        <label>Nominal</label><input id="trNominal" type="number" placeholder="Ex: 500000">
+        <label>Berita / Catatan</label><input id="trBerita" placeholder="Ex: Bayar Kost">
+        <p style="font-size:12px;color:#666">Biaya Admin: <b id="biayaTr">Rp 0</b> • Saldo setelah transfer: <b id="sisaTr">Rp 12.500.000</b></p>
+        <button class="btn" onclick="prosesTransfer()">Lanjut Transfer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP UP -->
+  <div id="page-topup" class="page hidden">
+    <div style="padding:18px"><h2>📱 Top Up & Pulsa</h2><br>
+      <div class="box" style="margin:0">
+        <label>Pilih Layanan</label><select id="topLayanan"><option>GoPay</option><option>OVO</option><option>DANA</option><option>ShopeePay</option><option>Pulsa Telkomsel</option><option>Token Listrik PLN</option></select>
+        <label>No HP / No Pelanggan</label><input id="topNo" placeholder="Ex: 0812xxxx">
+        <label>Nominal</label><select id="topNominal"><option value="20000">Rp 20.000</option><option value="50000">Rp 50.000</option><option value="100000">Rp 100.000</option><option value="200000">Rp 200.000</option></select>
+        <button class="btn btn-green" onclick="prosesTopup()">Beli Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QRIS -->
+  <div id="page-qris" class="page hidden">
+    <div style="padding:18px"><h2>📷 QRIS</h2>
+      <div class="qr-box"><b>Scan QR untuk Bayar</b><div class="qr">📷</div><p style="font-size:13px;color:#666">Arahkan kamera ke QR Merchant</p><button class="btn" onclick="alert('Kamera dibuka... (Simulasi) QR Terbaca: Toko Berkah Semarang - Rp 50.000')">Buka Kamera</button></div>
+      <div class="qr-box"><b>QR Saya - Terima Pembayaran</b><div class="qr">🧾<br><small style="font-size:12px">SIDIK - 123456789</small></div><p style="font-size:12px;color:#666">Tunjukkan QR ini ke pembeli</p></div>
+    </div>
+  </div>
+
+  <!-- BAYAR -->
+  <div id="page-bayar" class="page hidden">
+    <div style="padding:18px"><h2>🧾 Bayar Tagihan</h2><br>
+      <div class="box" style="margin:0">
+        <label>Jenis Tagihan</label><select id="byJenis" onchange="updateTagihan()"><option>Listrik PLN</option><option>PDAM Semarang</option><option>BPJS Kesehatan</option><option>Internet / WiFi</option><option>UKT / Kampus</option></select>
+        <label>No Pelanggan</label><input id="byNo" placeholder="No Pelanggan">
+        <p>Tagihan: <b id="byTagihan">Rp 185.000</b></p>
+        <button class="btn" onclick="prosesBayar()">Bayar Tagihan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKNBI -->
+  <div id="page-sknbi" class="page hidden">
+    <div style="padding:18px"><h2>🏦 Transfer SKNBI</h2><p style="font-size:13px;color:#666">Kliring antar bank, maks Rp 1 Miliar, proses 1-2 jam kerja.</p><br>
+      <div class="box" style="margin:0">
+        <label>Bank Tujuan</label><select><option>BCA</option><option>Mandiri</option><option>BRI</option></select>
+        <input placeholder="No Rekening Tujuan"><input placeholder="Nama Penerima"><input type="number" placeholder="Nominal (Max 1.000.000.000)">
+        <p style="font-size:12px">Biaya: <b>Rp 2.500</b> • Estimasi: <b>Kliring Sore Ini</b></p>
+        <button class="btn" onclick="sukses('SKNBI Berhasil Dikirim! Masuk antrean kliring.')">Kirim SKNBI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RTGS -->
+  <div id="page-rtgs" class="page hidden">
+    <div style="padding:18px"><h2>⚡ Transfer RTGS</h2><p style="font-size:13px;color:#666">Real Time Gross Settlement, min Rp 100 Juta, langsung masuk.</p><br>
+      <div class="box" style="margin:0">
+        <label>Bank Tujuan</label><select><option>Mandiri</option><option>BCA</option><option>BNI</option></select>
+        <input placeholder="No Rekening Tujuan"><input placeholder="Nama Penerima"><input type="number" placeholder="Nominal Min 100.000.000">
+        <p style="font-size:12px">Biaya: <b>Rp 25.000</b> • Estimasi: <b>Real Time - Langsung Masuk</b></p>
+        <button class="btn" style="background:#ff9800" onclick="sukses('RTGS Berhasil! Dana langsung masuk ke penerima.')">Kirim RTGS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div id="page-riwayat" class="page hidden">
+    <div style="padding:18px"><h2>📄 Riwayat Transaksi</h2><br>
+      <input placeholder="🔍 Cari transaksi..." oninput="cariTrx(this.value)">
+      <div class="box" style="margin:10px 0"><div id="listRiwayat"></div></div>
+      <button class="btn btn-green" onclick="exportRiwayat()">📥 Export Excel / CSV</button>
+    </div>
+  </div>
+
+  <!-- NOTIF -->
+  <div id="page-notif" class="page hidden">
+    <div style="padding:18px"><h2>🔔 Notifikasi</h2><br>
+      <div class="notif-item"><span>✅</span><div><b>Transfer Berhasil</b><br><small>Transfer Rp 500.000 ke Andi Pratama berhasil. 10 menit lalu</small></div></div>
+      <div class="notif-item"><span>⚠️</span><div><b>RTGS Pending</b><br><small>RTGS Rp 800.000.000 masih pending. Segera cek. 1 jam lalu</small></div></div>
+      <div class="notif-item"><span>🎉</span><div><b>Promo Cashback</b><br><small>Dapat cashback Rp 10.000 untuk Top Up GoPay hari ini.</small></div></div>
+    </div>
+  </div>
+
+  <!-- PROFIL -->
+  <div id="page-profil" class="page hidden">
+    <div style="padding:18px"><h2>👤 Profil Saya</h2>
+      <div class="card-nasabah"><b>SIDIK MUHARRAM</b><br><small>No Rekening: 1234-5678-9012</small><br><small>Kartu: 5200 **** **** 9012</small><br><br><b>Saldo: Rp 12.500.000</b></div>
+      <div class="box" style="margin:0"><h3>⚙️ Pengaturan</h3>
+        <p>📱 Ganti PIN</p><input id="pinBaru" type="password" placeholder="PIN Baru 6 Digit"><button class="btn" onclick="gantiPin()">Simpan PIN Baru</button>
+        <br><p>🔒 Ganti Password</p><input type="password" placeholder="Password Baru"><button class="btn btn-green" onclick="alert('Password berhasil diganti!')">Ganti Password</button>
+        <br><button class="btn btn-grey" onclick="logout()">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUKSES -->
+  <div id="page-sukses" class="page hidden">
+    <div class="success"><h1>✅</h1><h2 id="suksesText">Transaksi Berhasil!</h2><p style="color:#666;margin-top:8px">No Referensi: <b id="refNo">REF123456</b><br>Tanggal: <span id="tglSukses"></span></p><br><button class="btn" onclick="showPage('home')">Kembali ke Beranda</button><button class="btn btn-grey" onclick="showPage('riwayat')">Lihat Riwayat</button></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom">
+    <button id="nav-home" class="active" onclick="showPage('home')"><span>🏠</span>Beranda</button>
+    <button id="nav-transfer" onclick="showPage('transfer')"><span>💸</span>Transfer</button>
+    <button id="nav-qris" onclick="showPage('qris')"><span>📷</span>QRIS</button>
+    <button id="nav-riwayat" onclick="showPage('riwayat')"><span>📄</span>Riwayat</button>
+    <button id="nav-profil" onclick="showPage('profil')"><span>👤</span>Profil</button>
+  </div>
+</div>
+
+<script>
+let pinInput = "";
+let saldo = 12500000;
+let pinBenar = "123456";
+let saldoTerlihat = true;
+let transaksi = [
+  {nama:"Gaji Masuk - PT Kampus Akademik", jenis:"in", nominal:8500000, tgl:"15 Mei 2026"},
+  {nama:"Transfer ke Andi Pratama - BCA", jenis:"out", nominal:500000, tgl:"14 Mei 2026"},
+  {nama:"Top Up GoPay", jenis:"out", nominal:100000, tgl:"14 Mei 2026"},
+  {nama:"Bayar Listrik PLN", jenis:"out", nominal:185000, tgl:"13 Mei 2026"},
+  {nama:"RTGS dari PT Sukses Jaya", jenis:"in", nominal:2000000000, tgl:"12 Mei 2026"},
+  {nama:"SKNBI ke Toko Berkah - BRI", jenis:"out", nominal:25000000, tgl:"12 Mei 2026"},
+];
+function formatRp(n){ return "Rp " + n.toLocaleString('id-ID'); }
+function updateDots(){
+  document.querySelectorAll('#pinDots .dot').forEach((d,i)=>{ d.classList.toggle('fill', i < pinInput.length); });
+}
+function tapPin(n){
+  if(pinInput.length >= 6) return;
+  pinInput += n; updateDots();
+  if(pinInput.length===6) cekPin();
+}
+function hapusPin(){ pinInput = pinInput.slice(0,-1); updateDots(); }
+function cekPin(){
+  if(pinInput === pinBenar){
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    renderTrx();
+  } else {
+    document.getElementById('pinMsg').innerText = "PIN Salah! Coba 123456";
+    pinInput=""; updateDots();
+  }
+}
+function logout(){ location.reload(); }
+function toggleSaldo(){
+  saldoTerlihat = !saldoTerlihat;
+  document.getElementById('saldoText').innerText = saldoTerlihat ? formatRp(saldo) : "Rp ••••••••";
+}
+function showPage(p){
+  ['home','transfer','topup','qris','bayar','sknbi','rtgs','riwayat','notif','profil','sukses'].forEach(x=>{
+    let el=document.getElementById('page-'+x); if(el) el.classList.add('hidden');
+  });
+  document.getElementById('page-'+p).classList.remove('hidden');
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+  let nav = document.getElementById('nav-'+p); if(nav) nav.classList.add('active');
+  if(p==='home' || p==='riwayat') renderTrx();
+  window.scrollTo(0,0);
+}
+function renderTrx(filter=""){
+  let html = "";
+  transaksi.filter(t=>t.nama.toLowerCase().includes(filter.toLowerCase())).forEach(t=>{
+    let isIn = t.jenis==="in";
+    html += `<div class="trx" onclick="alert('${t.nama}\\nNominal: ${formatRp(t.nominal)}\\nTanggal: ${t.tgl} \\nStatus: Berhasil')"><div class="trx-left"><div class="icon ${isIn?'in':'out'}">${isIn?'⬇️':'⬆️'}</div><div><b style="font-size:14px">${t.nama}</b><br><small style="color:#888">${t.tgl} • Berhasil</small></div></div><div class="${isIn?'plus':'minus'}">${isIn?'+':'-'}${formatRp(t.nominal)}</div></div>`;
+  });
+  if(document.getElementById('listHome')) document.getElementById('listHome').innerHTML = html;
+  if(document.getElementById('listRiwayat')) document.getElementById('listRiwayat').innerHTML = html;
+}
+function cariTrx(v){ renderTrx(v); }
+function prosesTransfer(){
+  let nominal = parseInt(document.getElementById('trNominal').value);
+  let nama = document.getElementById('trNama').value || "Penerima";
+  let bank = document.getElementById('trBank').value;
+  if(!nominal || nominal<=0){ alert("Masukkan nominal dulu!"); return; }
+  if(nominal > saldo){ alert("Saldo tidak cukup!"); return; }
+  saldo -= nominal;
+  transaksi.unshift({nama:`Transfer ke ${nama} - ${bank}`, jenis:"out", nominal: nominal, tgl:"Hari Ini"});
+  document.getElementById('saldoText').innerText = formatRp(saldo);
+  sukses(`Transfer ${formatRp(nominal)} ke ${nama} Berhasil!`);
+}
+function prosesTopup(){
+  let layanan = document.getElementById('topLayanan').value;
+  let nominal = parseInt(document.getElementById('topNominal').value);
+  if(nominal > saldo){ alert("Saldo tidak cukup!"); return; }
+  saldo -= nominal;
+  transaksi.unshift({nama:`Top Up ${layanan} ${formatRp(nominal)}`, jenis:"out", nominal: nominal, tgl:"Hari Ini"});
+  document.getElementById('saldoText').innerText = formatRp(saldo);
+  sukses(`Top Up ${layanan} ${formatRp(nominal)} Berhasil!`);
+}
+function prosesBayar(){
+  let jenis = document.getElementById('byJenis').value;
+  let tagihan = 185000;
+  if(tagihan > saldo){ alert("Saldo tidak cukup!"); return; }
+  saldo -= tagihan;
+  transaksi.unshift({nama:`Bayar ${jenis}`, jenis:"out", nominal: tagihan, tgl:"Hari Ini"});
+  document.getElementById('saldoText').innerText = formatRp(saldo);
+  sukses(`Bayar ${jenis} ${formatRp(tagihan)} Berhasil!`);
+}
+function updateTagihan(){
+  let j = document.getElementById('byJenis').value;
+  let map = {"Listrik PLN":185000,"PDAM Semarang":125000,"BPJS Kesehatan":150000,"Internet / WiFi":350000,"UKT / Kampus":2500000};
+  document.getElementById('byTagihan').innerText = formatRp(map[j]||185000);
+}
+function sukses(pesan){
+  document.getElementById('suksesText').innerText = pesan;
+  document.getElementById('refNo').innerText = "REF" + Math.floor(Math.random()*900000+100000);
+  document.getElementById('tglSukses').innerText = new Date().toLocaleString('id-ID');
+  showPage('sukses');
+}
+function gantiPin(){
+  let p = document.getElementById('pinBaru').value;
+  if(p.length!==6){ alert("PIN harus 6 digit!"); return; }
+  pinBenar = p; alert("✅ PIN berhasil diganti jadi " + p + ". Ingat PIN baru kamu!");
+  document.getElementById('pinBaru').value="";
+}
+function exportRiwayat(){
+  let csv = "Nama Transaksi,Jenis,Nominal,Tanggal\n";
+  transaksi.forEach(t=>{ csv += `"${t.nama}",${t.jenis},${t.nominal},${t.tgl}\n`; });
+  let blob = new Blob(["\uFEFF"+csv],{type:"text/csv"});
+  let a = document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="Riwayat_Mobile_Banking.csv"; a.click();
+  alert("✅ Riwayat berhasil di-export ke Excel!");
+}
+// Update biaya transfer live
+document.getElementById('trNominal')?.addEventListener('input', function(){
+  let n = parseInt(this.value)||0;
+  document.getElementById('sisaTr').innerText = formatRp(saldo - n);
+});
+document.getElementById('trBank')?.addEventListener('change', function(){
+  document.getElementById('biayaTr').innerText = this.value.includes('Sesama') ? "Rp 0" : "Rp 2.500";
+});
+renderTrx();
+</script>
+</body>
+</html>
